@@ -1,0 +1,13 @@
+[package]
+name = "watad-explorer"
+description = "Internal, catalog-driven Arabic meter graph."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+serde_json = "1"
+watad-checker = { path = "../../crates/checker" }
+watad-daira = { path = "../../crates/daira" }
+watad-lugha = { path = "../../crates/lugha" }

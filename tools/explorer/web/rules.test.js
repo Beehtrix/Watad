@@ -1,0 +1,13 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { compatible } = require('./rules.js');
+const rules = [{ left: 0, right: 1, leftLetter: 6, rightLetter: 1 }];
+const deletingLeft = { deleted: [6] };
+const deletingRight = { deleted: [1] };
+const safe = { deleted: [] };
+assert.equal(compatible(rules, 0, deletingLeft, deletingRight), false);
+assert.equal(compatible(rules, 0, deletingLeft, safe), true);
+assert.equal(compatible(rules, 0, safe, deletingRight), true);
+assert.equal(compatible(rules, 1, deletingLeft, deletingRight), true);
+assert.equal(compatible([], 0, deletingLeft, deletingRight), true);
+console.log('rules.test.js passed');
